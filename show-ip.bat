@@ -1,0 +1,2 @@
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$n=[char]10; $c=Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -ne $null -and $_.NetAdapter.Status -eq 'Up' }; $t=($c | ForEach-Object { $_.InterfaceAlias + $n + 'IP:      ' + ($_.IPv4Address.IPAddress -join ', ') + $n + 'Gateway: ' + $_.IPv4DefaultGateway.NextHop }) -join ($n+$n); if(-not $t){ $t='No active network connection' }; Add-Type -AssemblyName System.Windows.Forms; [void][System.Windows.Forms.MessageBox]::Show($t,'IP / Gateway')"
